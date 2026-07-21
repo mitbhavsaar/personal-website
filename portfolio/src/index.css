@@ -2,44 +2,108 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-    background-color: rgb(11, 26, 51);
-    color: white;
-    font-family: serif;
+@layer base {
+  body {
+    @apply font-sans bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300;
+    font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
   }
-  
-  /* Animation styles */
-  .image {
-    animation-name: superman;
-    animation-duration: 3s;
-    animation-iteration-count: infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-800 rounded-full hover:bg-gray-400 dark:hover:bg-gray-700 transition;
+}
+
+/* Custom Cursor */
+@media (min-width: 1024px) {
+  .custom-cursor {
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgb(234, 179, 8);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
   }
-  
-  
-  /* Keyframes for animation */
-  @keyframes superman {
-    0% {
-      border-color: rgb(239, 244, 11);
-      transform: translate(0, 0);
-      box-shadow: 10px 10px 100px 50px blue; 
-    }
-    25% {
-      border-color: rgb(239, 244, 11);
-      box-shadow: 10px 10px 100px 50px rgb(239, 244, 11);
-    }
-    50% {
-      border-color: rgb(12, 12, 199);
-      transform: translate(0, 0);
-      box-shadow: 10px 10px 100px 50px rgb(12, 12, 199);
-    }
-    75% {
-      border-color: rgb(130, 217, 160);
-      box-shadow: 10px 10px 100px 50px rgb(130, 217, 160);
-    }
-    100% {
-      border-color: rgb(50, 55, 205);
-      transform: translate(0, 0);
-      box-shadow: 10px 10px 100px 50px rgb(50, 55, 205);
-    }
+}
+
+/* Grid Mesh Background */
+.grid-bg {
+  background-size: 50px 50px;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+}
+
+.dark .grid-bg {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  @apply bg-white/75 dark:bg-gray-900/75 backdrop-blur-md border border-gray-200/50 dark:border-gray-800/50 shadow-xl;
+}
+
+.glass-card {
+  @apply bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/30 dark:border-gray-800/30 shadow-lg hover:shadow-2xl transition-all duration-300;
+}
+
+/* Aurora Mesh Effect */
+.aurora-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.12;
+  mix-blend-mode: screen;
+  animation: aurora-move 12s infinite alternate ease-in-out;
+}
+
+.dark .aurora-blob {
+  opacity: 0.07;
+}
+
+@keyframes aurora-move {
+  0% {
+    transform: translate(0px, 0px) scale(1);
   }
-  
+  50% {
+    transform: translate(50px, -80px) scale(1.2);
+  }
+  100% {
+    transform: translate(-30px, 40px) scale(0.9);
+  }
+}
+
+/* Float Animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
