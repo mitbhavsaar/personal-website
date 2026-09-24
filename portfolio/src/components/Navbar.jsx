@@ -42,7 +42,8 @@ function Navbar({ darkMode, setDarkMode }) {
           to="home"
           smooth={true}
           duration={500}
-          className="text-2xl font-bold bg-gradient-to-r from-yellow-500 to-amber-600 dark:from-yellow-400 dark:to-amber-500 bg-clip-text text-transparent cursor-pointer select-none"
+          tabIndex={0}
+          className="text-2xl font-bold bg-gradient-to-r from-yellow-500 to-amber-600 dark:from-yellow-400 dark:to-amber-500 bg-clip-text text-transparent cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 rounded-lg"
         >
           Mit Bhavsar
         </ScrollLink>
@@ -57,8 +58,9 @@ function Navbar({ darkMode, setDarkMode }) {
               smooth={true}
               offset={-70}
               duration={500}
+              tabIndex={0}
               activeClass="text-yellow-500 dark:text-yellow-400 font-bold border-b-2 border-yellow-500 dark:border-yellow-400"
-              className="text-gray-600 dark:text-gray-300 hover:text-yellow-500 dark:hover:text-yellow-400 transition-all cursor-pointer py-1"
+              className="text-gray-600 dark:text-gray-300 hover:text-yellow-500 dark:hover:text-yellow-400 transition-all cursor-pointer py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 rounded-md"
             >
               {link.name}
             </ScrollLink>
@@ -68,7 +70,7 @@ function Navbar({ darkMode, setDarkMode }) {
           <button
             onClick={() => setDarkMode(!darkMode)}
             aria-label="Toggle Theme"
-            className="p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-gray-900 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 transition-colors"
+            className="p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-gray-900 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2"
           >
             {darkMode ? <MdOutlineLightMode size={20} /> : <MdDarkMode size={20} />}
           </button>
@@ -79,7 +81,7 @@ function Navbar({ darkMode, setDarkMode }) {
           <button
             onClick={() => setDarkMode(!darkMode)}
             aria-label="Toggle Theme"
-            className="p-2 rounded-xl bg-gray-100 dark:bg-gray-900 text-gray-700 dark:text-gray-300"
+            className="p-2 rounded-xl bg-gray-100 dark:bg-gray-900 text-gray-700 dark:text-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2"
           >
             {darkMode ? <MdOutlineLightMode size={20} /> : <MdDarkMode size={20} />}
           </button>
@@ -88,7 +90,7 @@ function Navbar({ darkMode, setDarkMode }) {
             onClick={() => setIsOpen(!isOpen)}
             aria-expanded={isOpen}
             aria-label="Toggle Menu"
-            className="p-2 rounded-xl bg-gray-100 dark:bg-gray-900 text-gray-700 dark:text-gray-300"
+            className="p-2 rounded-xl bg-gray-100 dark:bg-gray-900 text-gray-700 dark:text-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2"
           >
             {isOpen ? <MdClose size={24} /> : <MdMenu size={24} />}
           </button>
@@ -113,9 +115,10 @@ function Navbar({ darkMode, setDarkMode }) {
                   smooth={true}
                   offset={-70}
                   duration={500}
+                  tabIndex={0}
                   activeClass="text-yellow-500 dark:text-yellow-400 font-bold"
                   onClick={() => setIsOpen(false)}
-                  className="text-base text-gray-700 dark:text-gray-300 hover:text-yellow-500 dark:hover:text-yellow-400 cursor-pointer"
+                  className="text-base text-gray-700 dark:text-gray-300 hover:text-yellow-500 dark:hover:text-yellow-400 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 rounded-md"
                 >
                   {link.name}
                 </ScrollLink>

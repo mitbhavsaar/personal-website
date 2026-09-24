@@ -1,5 +1,6 @@
 const express = require("express");
 const Contact = require("../models/Contact");
+const { appendToSheet } = require("../utils/googleSheets");
 const router = express.Router();
 
 // Helper to sanitize input (strip HTML tags)
@@ -48,7 +49,6 @@ router.post("/", async (req, res) => {
 
     // 3. Append to Google Sheet (Await)
     try {
-      const { appendToSheet } = require("../utils/googleSheets");
       await appendToSheet({ name, email, message });
     } catch (sheetErr) {
       console.error("❌ Google Sheets Error:", sheetErr.message);

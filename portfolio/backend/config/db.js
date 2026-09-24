@@ -6,7 +6,7 @@ const connectDB = async () => {
     console.log("✅ MongoDB Connected...");
   } catch (err) {
     console.error("❌ MongoDB Connection Failed:", err.message);
-    process.exit(1);
+    console.warn("⚠️ Continuing server execution. Backup options (Google Sheets) will remain active.");
   }
 };
 

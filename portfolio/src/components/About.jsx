@@ -86,11 +86,11 @@ function About() {
             </h3>
             
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
-              Hello! I'm <b>Mit Bhavsar</b>, a full-time Odoo ERP Developer and Full-Stack enthusiast. My daily focus is building tailored Python models, designing interactive OWL (Odoo Web Library) interfaces, and optimizing SQL database queries. 
+              Hello! I'm <b>Mit Bhavsar</b>, an Odoo Developer with hands-on experience customizing and developing modules across Sales, Inventory, CRM, Purchase, Manufacturing, Accounting, and eCommerce on Odoo 17, 18, and 19.
             </p>
             
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
-              I enjoy translating business needs into high-quality technical code. My goal is to build clean, maintainable, and highly responsive applications that help teams work faster and smarter.
+              Proficient in Python, XML, JavaScript, Odoo ORM, and QWeb templating, with a proven track record of building custom modules, third-party API integrations, and complete ERP solutions end-to-end. I graduated with a B.Tech in IT (SPI: 7.32) from Sankalchand Patel College of Engineering.
             </p>
 
             {/* Highlights Grid */}

@@ -12,19 +12,11 @@ function GitHubStats() {
     const fetchGitHubData = async () => {
       try {
         setLoading(true);
-        // Fetch user profile
-        const userRes = await fetch("https://api.github.com/users/mitbhavsaar");
-        if (!userRes.ok) throw new Error("Failed to fetch user profile");
-        const userData = await userRes.json();
-        setUser(userData);
-
-        // Fetch user repos (sorted by updated, limit to 6)
-        const reposRes = await fetch("https://api.github.com/users/mitbhavsaar/repos?sort=updated&per_page=6");
-        if (!reposRes.ok) throw new Error("Failed to fetch repositories");
-        const reposData = await reposRes.json();
-        
-        // Filter out forks if desired, or keep them. Let's keep public original repos.
-        setRepos(reposData);
+        const res = await fetch("/api/github/stats");
+        if (!res.ok) throw new Error("Failed to fetch GitHub stats from server");
+        const data = await res.json();
+        setUser(data.user);
+        setRepos(data.repos);
       } catch (err) {
         console.error("GitHub fetch error:", err);
         setError(err.message);
@@ -145,7 +137,7 @@ function GitHubStats() {
                   </div>
 
                   <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 font-semibold mt-auto pt-2 border-t border-gray-150/10">
-                    <span className="bg-gray-100 dark:bg-gray-800 py-0.5 px-2.5 rounded-full text-yellow-650 dark:text-yellow-400">
+                    <span className="bg-gray-100 dark:bg-gray-800 py-0.5 px-2.5 rounded-full text-accent-light dark:text-yellow-400">
                       {repo.language || "HTML"}
                     </span>
                     <div className="flex items-center gap-3">

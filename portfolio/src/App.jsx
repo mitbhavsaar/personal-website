@@ -1,28 +1,26 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect, lazy, Suspense } from "react";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 import About from "./components/About";
 import Experience from "./components/Experience";
 import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import GitHubStats from "./components/GitHubStats";
-import ResumeSection from "./components/ResumeSection";
-import Blog from "./components/Blog";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ChatBot from "./components/ChatBot";
+import CustomCursor from "./components/CustomCursor";
 import { motion, useScroll, useSpring } from "framer-motion";
+
+// Lazy-loaded below-the-fold components
+const Projects = lazy(() => import("./components/Projects"));
+const GitHubStats = lazy(() => import("./components/GitHubStats"));
+const ResumeSection = lazy(() => import("./components/ResumeSection"));
+const Blog = lazy(() => import("./components/Blog"));
 
 function App() {
   const [darkMode, setDarkMode] = useState(
     () => localStorage.getItem("theme") === "dark" || 
     (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)
   );
-
-  // Custom Cursor state
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [cursorVisible, setCursorVisible] = useState(false);
-  const [isHoveringInteractive, setIsHoveringInteractive] = useState(false);
 
   useEffect(() => {
     if (darkMode) {
@@ -33,47 +31,6 @@ function App() {
       localStorage.setItem("theme", "light");
     }
   }, [darkMode]);
-
-  // Track Mouse Position
-  useEffect(() => {
-    // Check if device supports touch
-    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
-    if (isTouchDevice) return;
-
-    const handleMouseMove = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-      if (!cursorVisible) setCursorVisible(true);
-    };
-
-    const handleMouseLeave = () => {
-      setCursorVisible(false);
-    };
-
-    const handleHoverStart = (e) => {
-      const target = e.target;
-      if (
-        target.tagName === "BUTTON" ||
-        target.tagName === "A" ||
-        target.closest("a") ||
-        target.closest("button") ||
-        target.classList.contains("cursor-pointer")
-      ) {
-        setIsHoveringInteractive(true);
-      } else {
-        setIsHoveringInteractive(false);
-      }
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("mouseleave", handleMouseLeave);
-    window.addEventListener("mouseover", handleHoverStart);
-
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseleave", handleMouseLeave);
-      window.removeEventListener("mouseover", handleHoverStart);
-    };
-  }, [cursorVisible]);
 
   // Scroll Progress Setup
   const { scrollYProgress } = useScroll();
@@ -91,20 +48,8 @@ function App() {
         style={{ scaleX }}
       />
 
-      {/* Custom Cursor Halo */}
-      {cursorVisible && (
-        <motion.div
-          className="fixed pointer-events-none z-[9999] hidden lg:block rounded-full border-2 border-yellow-500"
-          animate={{
-            x: mousePosition.x - (isHoveringInteractive ? 20 : 12),
-            y: mousePosition.y - (isHoveringInteractive ? 20 : 12),
-            width: isHoveringInteractive ? 40 : 24,
-            height: isHoveringInteractive ? 40 : 24,
-            backgroundColor: isHoveringInteractive ? "rgba(234, 179, 8, 0.15)" : "rgba(234, 179, 8, 0)"
-          }}
-          transition={{ type: "spring", stiffness: 350, damping: 25, mass: 0.2 }}
-        />
-      )}
+      {/* Custom Cursor Halo (Optimized style updates) */}
+      <CustomCursor />
 
       {/* Aurora Lighting Blobs */}
       <div className="aurora-bg">
@@ -121,10 +66,18 @@ function App() {
         <About />
         <Experience />
         <Skills />
-        <Projects />
-        <GitHubStats />
-        <ResumeSection />
-        <Blog />
+        <Suspense fallback={<div className="py-20 text-center text-gray-500 animate-pulse font-semibold">Loading Projects...</div>}>
+          <Projects />
+        </Suspense>
+        <Suspense fallback={<div className="py-20 text-center text-gray-500 animate-pulse font-semibold">Loading GitHub Activity...</div>}>
+          <GitHubStats />
+        </Suspense>
+        <Suspense fallback={<div className="py-20 text-center text-gray-500 animate-pulse font-semibold">Loading Resume...</div>}>
+          <ResumeSection />
+        </Suspense>
+        <Suspense fallback={<div className="py-20 text-center text-gray-500 animate-pulse font-semibold">Loading Blog...</div>}>
+          <Blog />
+        </Suspense>
         <Contact />
       </main>
 

@@ -96,7 +96,7 @@ function Blog() {
 
                 <button
                   onClick={() => setActivePost(post)}
-                  className="text-yellow-600 dark:text-yellow-400 hover:text-yellow-700 dark:hover:text-yellow-300 font-bold text-sm flex items-center gap-1.5 transition"
+                  className="text-accent-light dark:text-yellow-400 hover:text-yellow-700 dark:hover:text-yellow-300 font-bold text-sm flex items-center gap-1.5 transition"
                 >
                   Read
                   <FaArrowRight size={12} />

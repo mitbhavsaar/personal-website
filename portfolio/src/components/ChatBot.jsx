@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IoChatbubbleEllipses, IoClose, IoSend } from "react-icons/io5";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -100,12 +102,28 @@ const ChatBot = () => {
                 <h3 className="font-extrabold text-base">Mit's Assistant</h3>
                 <p className="text-xs font-semibold text-black/75">Online | Powered by Gemini 1.5</p>
               </div>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="p-1 rounded-lg hover:bg-black/10 transition"
-              >
-                <IoClose size={20} />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setMessages([
+                    {
+                      role: "assistant",
+                      content: "Hi! I'm Mit's personal AI Assistant. Ask me anything about his skills, custom Odoo ERP work, or contact information."
+                    }
+                  ])}
+                  title="Clear Chat"
+                  aria-label="Clear chat history"
+                  className="text-xs font-extrabold px-2.5 py-1 rounded bg-black/10 hover:bg-black/20 transition cursor-pointer"
+                >
+                  Clear
+                </button>
+                <button
+                  onClick={() => setIsOpen(false)}
+                  className="p-1 rounded-lg hover:bg-black/10 transition cursor-pointer"
+                  aria-label="Close Chat"
+                >
+                  <IoClose size={20} />
+                </button>
+              </div>
             </div>
 
             {/* Messages Area */}
@@ -122,7 +140,16 @@ const ChatBot = () => {
                         : "bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 rounded-tl-none border border-gray-200/50 dark:border-gray-800/50 shadow-sm"
                     }`}
                   >
-                    {m.content}
+                    {m.role === "user" ? (
+                      m.content
+                    ) : (
+                      <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
+                        className="prose prose-sm dark:prose-invert max-w-none text-gray-800 dark:text-gray-200 prose-p:my-0.5 prose-ul:my-1 prose-li:my-0.5"
+                      >
+                        {m.content}
+                      </ReactMarkdown>
+                    )}
                   </div>
                 </div>
               ))}

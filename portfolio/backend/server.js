@@ -66,6 +66,72 @@ app.use("/api/", apiLimiter);
 app.use("/api/contact", contactRoutes);
 app.use("/api/chat", chatRoutes);
 
+// GitHub Stats Proxy with Backend Caching (30 minutes)
+let githubCache = {
+  data: null,
+  timestamp: 0
+};
+
+app.get("/api/github/stats", async (req, res, next) => {
+  const cacheDuration = 30 * 60 * 1000; // 30 minutes
+  const now = Date.now();
+
+  if (githubCache.data && (now - githubCache.timestamp < cacheDuration)) {
+    return res.json(githubCache.data);
+  }
+
+  try {
+    const headers = {
+      "User-Agent": "mitbhavsaar-portfolio-backend"
+    };
+    if (process.env.GITHUB_TOKEN) {
+      headers["Authorization"] = `token ${process.env.GITHUB_TOKEN}`;
+    }
+
+    const [profileRes, reposRes] = await Promise.all([
+      fetch("https://api.github.com/users/mitbhavsaar", { headers }),
+      fetch("https://api.github.com/users/mitbhavsaar/repos?sort=updated&per_page=6", { headers })
+    ]);
+
+    if (!profileRes.ok || !reposRes.ok) {
+      throw new Error(`GitHub API Error: Profile: ${profileRes.status}, Repos: ${reposRes.status}`);
+    }
+
+    const profileData = await profileRes.json();
+    const reposData = await reposRes.json();
+
+    const statsData = {
+      user: {
+        public_repos: profileData.public_repos,
+        followers: profileData.followers,
+        following: profileData.following,
+        html_url: profileData.html_url
+      },
+      repos: reposData.map(repo => ({
+        id: repo.id,
+        name: repo.name,
+        description: repo.description,
+        html_url: repo.html_url,
+        language: repo.language,
+        stargazers_count: repo.stargazers_count,
+        forks_count: repo.forks_count
+      }))
+    };
+
+    githubCache.data = statsData;
+    githubCache.timestamp = now;
+
+    res.json(statsData);
+  } catch (error) {
+    console.error("❌ GitHub Stats Proxy Error:", error.message);
+    if (githubCache.data) {
+      console.warn("⚠️ Serving stale GitHub cache due to API error");
+      return res.json(githubCache.data);
+    }
+    next(error);
+  }
+});
+
 // Serving Static Files from React build
 app.use(express.static(path.join(__dirname, "../dist")));
 

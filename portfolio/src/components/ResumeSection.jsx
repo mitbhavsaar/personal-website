@@ -53,27 +53,27 @@ function ResumeSection() {
               <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white print:text-black">
                 Mit Bhavsar
               </h1>
-              <p className="text-lg text-yellow-600 dark:text-yellow-400 font-semibold mt-1 print:text-yellow-650">
-                Odoo ERP Developer & Full-Stack Engineer
+              <p className="text-lg text-accent-light dark:text-yellow-400 font-semibold mt-1 print:text-accent-light">
+                Odoo Developer
               </p>
             </div>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-gray-600 dark:text-gray-400 print:text-black print:grid-cols-2">
               <span className="flex items-center gap-2">
                 <FaEnvelope className="text-yellow-500 print:text-black" />
-                mitbhavsar84@gmail.com
+                mitbhavsaar@gmail.com
               </span>
               <span className="flex items-center gap-2">
                 <FaPhone className="text-yellow-500 print:text-black" />
-                +91 7874221860
+                7874221860
               </span>
               <span className="flex items-center gap-2">
                 <FaMapMarkerAlt className="text-yellow-500 print:text-black" />
-                Gujarat, India
+                Gandhinagar, Gujarat
               </span>
               <span className="flex items-center gap-2">
                 <FaLinkedin className="text-yellow-500 print:text-black" />
-                linkedin.com/in/mit-bhavsar
+                Mit Bhavsar
               </span>
             </div>
           </div>
@@ -88,67 +88,56 @@ function ResumeSection() {
                   Profile
                 </h3>
                 <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-300 print:text-black">
-                  Enthusiastic Odoo Developer with solid experience building modular ERP solutions. Proficient in customizing default models, writing OWL interfaces, managing migrations, and generating reports.
+                  Odoo Developer with hands-on experience customizing and developing modules across Sales, Inventory, CRM, Purchase, Manufacturing, Accounting, and eCommerce on Odoo 17, 18, and 19. Proficient in Python, XML, JavaScript, Odoo ORM, and QWeb templating, with a track record of building custom modules, third-party API integrations, and complete ERP solutions end to end. Currently focused on backend architecture and full-stack Odoo development.
                 </p>
               </div>
 
               {/* Skills */}
               <div>
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white uppercase tracking-wider border-l-4 border-yellow-500 pl-3 mb-4 print:text-black">
-                  Technical Skills
+                  Skills
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-3 text-sm text-gray-700 dark:text-gray-300 print:text-black">
                   <div>
-                    <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest print:text-black">Backend</h4>
-                    <p className="text-sm text-gray-700 dark:text-gray-300 print:text-black mt-1">Python, Odoo API, PostgreSQL, Node.js, Express.js</p>
+                    <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest print:text-black">Programming Languages</h4>
+                    <p className="mt-0.5">Python, JavaScript</p>
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest print:text-black">Frontend</h4>
-                    <p className="text-sm text-gray-700 dark:text-gray-300 print:text-black mt-1">JavaScript (ES6), OWL, XML (QWeb), React, Tailwind, Bootstrap</p>
+                    <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest print:text-black">Odoo Development</h4>
+                    <p className="mt-0.5">ORM, QWeb, XML, Python</p>
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest print:text-black">Web Technologies</h4>
+                    <p className="mt-0.5">HTML, CSS, XML</p>
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest print:text-black">Database</h4>
+                    <p className="mt-0.5">Postgres</p>
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest print:text-black">Odoo Versions</h4>
+                    <p className="mt-0.5">17, 18, 19</p>
                   </div>
                   <div>
                     <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest print:text-black">Tools</h4>
-                    <p className="text-sm text-gray-700 dark:text-gray-300 print:text-black mt-1">Git, GitHub, Docker, Postman, Linux OS</p>
+                    <p className="mt-0.5">Postman, VS Code, GitHub</p>
                   </div>
                 </div>
+              </div>
+
+              {/* Languages */}
+              <div>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white uppercase tracking-wider border-l-4 border-yellow-500 pl-3 mb-4 print:text-black">
+                  Languages
+                </h3>
+                <p className="text-sm text-gray-700 dark:text-gray-300 print:text-black">
+                  English, Hindi, Gujarati
+                </p>
               </div>
             </div>
 
             {/* Right main panel */}
             <div className="md:col-span-2 space-y-8">
-              {/* Experience */}
-              <div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white uppercase tracking-wider border-l-4 border-yellow-500 pl-3 mb-4 print:text-black">
-                  Experience
-                </h3>
-                <div className="space-y-6">
-                  <div>
-                    <div className="flex justify-between font-bold text-gray-900 dark:text-white print:text-black">
-                      <span>Odoo Developer</span>
-                      <span className="text-sm text-yellow-600 dark:text-yellow-400 print:text-black">2024 - Present</span>
-                    </div>
-                    <div className="text-sm font-semibold text-gray-500 dark:text-gray-400 print:text-black">Acespritech Solutions</div>
-                    <ul className="list-disc pl-5 text-sm text-gray-600 dark:text-gray-300 mt-2 space-y-1.5 print:text-black">
-                      <li>Designed modular healthcare app Clinic Management with automated PDF health chart rendering.</li>
-                      <li>Implemented a voice notes chatter extension in Odoo 18 with custom audio rendering widgets.</li>
-                      <li>Built customized analytics reports utilizing PostgreSQL views and custom OWL dashboards.</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <div className="flex justify-between font-bold text-gray-900 dark:text-white print:text-black">
-                      <span>ERP Developer (Associate)</span>
-                      <span className="text-sm text-yellow-600 dark:text-yellow-400 print:text-black">2023 - 2024</span>
-                    </div>
-                    <div className="text-sm font-semibold text-gray-500 dark:text-gray-400 print:text-black">Acespritech Solutions</div>
-                    <ul className="list-disc pl-5 text-sm text-gray-600 dark:text-gray-300 mt-2 space-y-1.5 print:text-black">
-                      <li>Developed custom QWeb print slips, delivery reports, and stock transfer print templates.</li>
-                      <li>Integrated payment gateway webhooks with Odoo controllers for automated order invoices.</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
               {/* Education */}
               <div>
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white uppercase tracking-wider border-l-4 border-yellow-500 pl-3 mb-4 print:text-black">
@@ -156,14 +145,98 @@ function ResumeSection() {
                 </h3>
                 <div>
                   <div className="flex justify-between font-bold text-gray-900 dark:text-white print:text-black">
-                    <span>B.Tech in Computer Engineering</span>
-                    <span className="text-sm text-yellow-600 dark:text-yellow-400 print:text-black">2020 - 2024</span>
+                    <span>B.Tech in Information Technology</span>
+                    <span className="text-sm text-accent-light dark:text-yellow-400 print:text-black">2020 – 2024</span>
                   </div>
-                  <div className="text-sm font-semibold text-gray-500 dark:text-gray-400 print:text-black">Gujarat Technological University</div>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 mt-1 print:text-black">
-                    Focused on Software Engineering, Database Systems, Web Tech, and Object-Oriented Programming.
+                  <div className="text-sm font-semibold text-gray-500 dark:text-gray-400 print:text-black">
+                    Sankalchand Patel College of Engineering | Visnagar, Gujarat
+                  </div>
+                  <p className="text-sm text-gray-600 dark:text-gray-300 mt-1 print:text-black font-semibold">
+                    SPI: 7.32
                   </p>
                 </div>
+              </div>
+
+              {/* Professional Experience */}
+              <div>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white uppercase tracking-wider border-l-4 border-yellow-500 pl-3 mb-4 print:text-black">
+                  Professional Experience
+                </h3>
+                <div className="space-y-6">
+                  <div>
+                    <div className="flex justify-between font-bold text-gray-900 dark:text-white print:text-black">
+                      <span>Jr. Developer</span>
+                      <span className="text-sm text-accent-light dark:text-yellow-400 print:text-black">08/2025 – Present</span>
+                    </div>
+                    <div className="text-sm font-semibold text-gray-500 dark:text-gray-400 print:text-black">
+                      Entrivistech Pvt Ltd. | Gandhinagar
+                    </div>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 mt-2 print:text-black leading-relaxed">
+                      Delivered end-to-end Odoo 17/18/19 module development across multiple client engagements, including ERP integrations, shipping and logistics automation, CRM customization, and legacy module migrations.
+                    </p>
+                    <ul className="list-disc pl-5 text-sm text-gray-600 dark:text-gray-300 mt-2 space-y-1.5 print:text-black">
+                      <li><b>Unimhac ERP:</b> Developed custom Odoo 18 modules for CRM pre-screening, JSON-based invoice automation, and location-based access control for POS and Inventory.</li>
+                      <li><b>Boxtal Shipping Integration:</b> Developed Odoo integration for shipping management, including API integration, shipment creation, label generation, tracking, and Sales/Inventory workflows.</li>
+                      <li><b>Everest Composites:</b> Enhanced Odoo CRM with additional contacts and automated address mapping; developed a product configurator with dynamic pricing, variants, file uploads, and cost calculation.</li>
+                      <li><b>Enbatholdings:</b> Developed Meal Plan and Recipe Management solutions with OWL dashboards, Recipe Lab workflows, chef operations, delivery management, and Odoo MRP/BOM integration.</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <div className="flex justify-between font-bold text-gray-900 dark:text-white print:text-black">
+                      <span>Trainee</span>
+                      <span className="text-sm text-accent-light dark:text-yellow-400 print:text-black">12/2024 – 07/2025</span>
+                    </div>
+                    <div className="text-sm font-semibold text-gray-500 dark:text-gray-400 print:text-black">
+                      Acespritech Solutions Pvt Ltd | Gandhinagar
+                    </div>
+                    <ul className="list-disc pl-5 text-sm text-gray-600 dark:text-gray-300 mt-2 space-y-1.5 print:text-black">
+                      <li>Worked on a custom Odoo project for an aviation client covering aircraft, components, maintenance tracking, and technical logs.</li>
+                      <li>Developed custom modules using Python, XML, and QWeb; contributed to model design, form views, and report generation.</li>
+                      <li>Gained hands-on exposure to Odoo's built-in Sales, Purchase, Inventory, Manufacturing, Accounting, and eCommerce modules.</li>
+                      <li>Contributed to 5–6 in-house projects using JavaScript for backend development and business logic implementation.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Projects Summary */}
+              <div>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white uppercase tracking-wider border-l-4 border-yellow-500 pl-3 mb-4 print:text-black">
+                  Key Projects
+                </h3>
+                <div className="space-y-4 text-sm text-gray-600 dark:text-gray-300 print:text-black">
+                  <div>
+                    <h4 className="font-bold text-gray-900 dark:text-white print:text-black">Unimhac ERP Integration</h4>
+                    <p className="text-xs text-gray-500 print:text-black">Odoo 18 Modules: CRM Pre-Screen wizard, JSON Data Importer UI & location-based POS/Inventory scope permissions.</p>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-gray-900 dark:text-white print:text-black">Odoo Boxtal Integration</h4>
+                    <p className="text-xs text-gray-500 print:text-black">Shipping management module with API credentials, automated label creation, tracking updates & stock picking wizards.</p>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-gray-900 dark:text-white print:text-black">Everest Composites Pvt LTD</h4>
+                    <p className="text-xs text-gray-500 print:text-black">Advanced CRM Product Configurator, pincode auto-addressing, spreadsheet cost calculator & CRM line syncing.</p>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-gray-900 dark:text-white print:text-black">cemseal</h4>
+                    <p className="text-xs text-gray-500 print:text-black">Migrated OCA stock_picking_invoice_link & Dispatch Detail modules from Odoo 14 to Odoo 19 with ORM & UI compatibility.</p>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-gray-900 dark:text-white print:text-black">Enbatholdings – Meal Plan & Recipe Management</h4>
+                    <p className="text-xs text-gray-500 print:text-black">OWL analytics dashboards, Recipe Lab multi-stage approval, driver delivery sheets, chef kitchen view & Odoo MRP/BOM sync.</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Declaration */}
+              <div className="pt-4 border-t border-gray-200 dark:border-gray-800 print:border-gray-300">
+                <h3 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-2 print:text-black">
+                  Declaration
+                </h3>
+                <p className="text-xs italic text-gray-600 dark:text-gray-400 print:text-black">
+                  I hereby declare that the information provided above is true and correct to the best of my knowledge and belief.
+                </p>
               </div>
             </div>
           </div>

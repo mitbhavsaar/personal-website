@@ -92,7 +92,7 @@ function Contact() {
                 <FaMapMarkerAlt className="text-blue-500" size={20} />
                 <div>
                   <h4 className="text-[10px] text-gray-400 dark:text-gray-500 font-bold uppercase tracking-wider">Location</h4>
-                  <p className="text-sm font-bold text-gray-850 dark:text-gray-200 mt-0.5">Gujarat, India</p>
+                  <p className="text-sm font-bold text-gray-850 dark:text-gray-200 mt-0.5">Gandhinagar, Gujarat</p>
                 </div>
               </div>
             </div>
@@ -104,11 +104,11 @@ function Contact() {
               </h4>
               <div className="space-y-3">
                 <a
-                  href="mailto:mitbhavsar84@gmail.com"
+                  href="mailto:mitbhavsaar@gmail.com"
                   className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400 hover:text-yellow-500 dark:hover:text-yellow-400 transition font-medium"
                 >
                   <FaEnvelope className="text-yellow-500" size={16} />
-                  mitbhavsar84@gmail.com
+                  mitbhavsaar@gmail.com
                 </a>
                 <a
                   href="https://wa.me/7874221860"

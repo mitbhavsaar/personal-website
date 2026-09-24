@@ -1,35 +1,37 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { FaBriefcase, FaCalendarAlt, FaCheckCircle } from "react-icons/fa";
+import TiltCard from "./TiltCard";
 
 function Experience() {
   const experiences = [
     {
-      role: "Odoo Developer",
-      company: "Acespritech Solutions",
-      duration: "2024 - Present",
+      role: "Jr. Developer",
+      company: "Entrivistech Pvt Ltd.",
+      duration: "08/2025 – Present | Gandhinagar",
       description:
-        "Developing and customizing custom ERP modules for Odoo v17 & v18 (Enterprise and Community versions) to automate business logic and scale operations.",
+        "Delivered end-to-end Odoo 17/18/19 module development across multiple client engagements, including ERP integrations, shipping and logistics automation, CRM customization, and legacy module migrations.",
       points: [
-        "Architected custom Odoo apps including Clinic Management, smart POS dashboards, and speech-enabled eCommerce modules.",
-        "Programmed complex business workflows in Python, inheriting base Odoo models like Sale, Purchase, Stock, and Account.",
-        "Built responsive frontend widgets and dashboards using OWL (Odoo Web Library), JavaScript, and XML (QWeb).",
-        "Optimized PostgreSQL database performance through structured indexing and query tuning."
+        "Unimhac ERP: Developed custom Odoo 18 modules for CRM pre-screening, JSON-based invoice automation, and location-based access control for POS and Inventory.",
+        "Boxtal Shipping Integration: Developed Odoo integration for shipping management, including API integration, shipment creation, label generation, tracking, and Sales/Inventory workflows.",
+        "Everest Composites: Enhanced Odoo CRM with additional contacts and automated address mapping; developed a product configurator with dynamic pricing, variants, file uploads, and cost calculation.",
+        "Enbatholdings: Developed Meal Plan and Recipe Management solutions with OWL dashboards, Recipe Lab workflows, chef operations, delivery management, and Odoo MRP/BOM integration."
       ],
-      tech: ["Odoo 17/18", "Python", "OWL (Odoo Web Library)", "JavaScript", "PostgreSQL", "XML (QWeb)", "Git"]
+      tech: ["Odoo 17/18/19", "Python", "OWL (Odoo Web Library)", "XML (QWeb)", "REST APIs", "PostgreSQL", "Git"]
     },
     {
-      role: "ERP & Python Developer (Associate)",
-      company: "Acespritech Solutions",
-      duration: "2023 - 2024",
+      role: "Trainee",
+      company: "Acespritech Solutions Pvt Ltd",
+      duration: "12/2024 – 07/2025 | Gandhinagar",
       description:
-        "Assisted in development of ERP extensions, focusing on backend business logic, API integrations, and custom QWeb PDF report creation.",
+        "Worked on custom Odoo ERP development for an aviation client and contributed to core Odoo module customizations and backend business logic.",
       points: [
-        "Created client-ready customized PDF invoices, sales slips, and barcode layouts using Odoo's report engine.",
-        "Integrated external APIs (Google Sheets, payment gateways, shipping providers) with Odoo backend controllers.",
-        "Collaborated with QA engineers to debug system integration workflows and write unit tests."
+        "Worked on a custom Odoo project for an aviation client covering aircraft, components, maintenance tracking, and technical logs.",
+        "Developed custom modules using Python, XML, and QWeb; contributed to model design, form views, and QWeb report generation.",
+        "Gained hands-on exposure to Odoo's built-in Sales, Purchase, Inventory, Manufacturing, Accounting, and eCommerce modules.",
+        "Contributed to 5–6 in-house projects using JavaScript for backend development and business logic implementation."
       ],
-      tech: ["Odoo v16/17", "Python", "PostgreSQL", "Report Customization", "Rest API", "Linux"]
+      tech: ["Odoo 17/18", "Python", "Odoo ORM", "XML (QWeb)", "JavaScript", "PostgreSQL", "Report Customization"]
     }
   ];
 
@@ -68,14 +70,14 @@ function Experience() {
               </div>
 
               {/* Experience Card */}
-              <div className="glass-card p-6 sm:p-8 rounded-2xl relative">
+              <TiltCard className="glass-card p-6 sm:p-8 rounded-2xl relative shadow-lg">
                 {/* Meta details */}
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-6">
                   <div>
                     <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
                       {exp.role}
                     </h3>
-                    <span className="text-yellow-600 dark:text-yellow-400 font-semibold text-lg">
+                    <span className="text-accent-light dark:text-yellow-400 font-semibold text-lg">
                       {exp.company}
                     </span>
                   </div>
@@ -104,13 +106,13 @@ function Experience() {
                   {exp.tech.map((t, idx) => (
                     <span
                       key={idx}
-                      className="bg-gray-100 dark:bg-gray-800 text-gray-855 dark:text-gray-300 text-xs font-semibold px-2.5 py-1 rounded-md"
+                      className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-300 text-xs font-semibold px-2.5 py-1 rounded-md"
                     >
                       {t}
                     </span>
                   ))}
                 </div>
-              </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

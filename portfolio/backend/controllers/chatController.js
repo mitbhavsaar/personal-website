@@ -12,6 +12,13 @@ const chat = async (req, res) => {
         return res.status(400).json({ error: "Invalid messages payload." });
     }
 
+    // Validate that message content is within reasonable limits
+    for (const msg of messages) {
+        if (msg.content && typeof msg.content === "string" && msg.content.length > 1000) {
+            return res.status(400).json({ error: "Message content exceeds limit of 1000 characters." });
+        }
+    }
+
     if (!process.env.GEMINI_API_KEY) {
         return res.status(500).json({ error: "GEMINI_API_KEY is not configured in the backend." });
     }

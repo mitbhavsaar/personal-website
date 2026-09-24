@@ -1,85 +1,124 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaGithub, FaExternalLinkAlt, FaSearch, FaTimes, FaCode, FaChartBar, FaUserCheck, FaTools, FaSitemap } from "react-icons/fa";
+import TiltCard from "./TiltCard";
 
 function Projects() {
   const categories = ["All", "Odoo", "Python", "React", "AI", "Full Stack"];
 
   const projectList = [
     {
-      title: "Clinic Management App (Community)",
+      title: "Unimhac ERP Integration",
       category: "Odoo",
       subCategories: ["Odoo", "Python", "Full Stack"],
-      description: "Comprehensive clinic management system in Odoo 17 with patient records, appointments, billing, and streamlined healthcare workflows.",
-      imageUrl: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80",
-      technology: "Odoo 17, Python, XML (QWeb), PostgreSQL, Report Customization",
-      githubUrl: "https://github.com/mitbhavsaar/clinic-Management-App",
-      demoUrl: "",
-      caseStudy: {
-        problem: "Clinics often struggle with disjointed patient records, manual appointment updates, and separated billing systems, resulting in long waiting times.",
-        solution: "A central clinic module in Odoo 17 tying patient cards directly to doctor schedules and immediate POS-style medical invoices.",
-        challenges: "Generating dynamic PDF clinical prescriptions containing multiple patient stats while maintaining high print performance.",
-        optimizations: "Implemented pre-fetched ORM variables and customized QWeb reports utilizing PostgreSQL views instead of heavy loops.",
-        architecture: "Odoo Model-View-Controller where custom clinic schemas inherit stock and accounting workflows, rendering patient portals in QWeb.",
-        results: "Decreased waiting room latency by 35% and completely eliminated prescription entry errors.",
-        features: ["Patient Digital Health Records", "Automatic Appointment Scheduler", "Dynamic Healthcare Invoicing", "Custom QWeb Prescriptions"]
-      }
-    },
-    {
-      title: "Smart Voice Chatter (Enterprise)",
-      category: "Odoo",
-      subCategories: ["Odoo", "React", "AI", "Full Stack"],
-      description: "Integrated voice note recording and playback in Odoo 18 Chatter, enabling seamless audio communication and efficient user interactions.",
-      imageUrl: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=600&q=80",
-      technology: "Odoo 18, Python, JavaScript, OWL, MediaRecorder API, FFmpeg, QWeb",
-      githubUrl: "https://github.com/mitbhavsaar/smart-voice-chatter",
-      demoUrl: "",
-      caseStudy: {
-        problem: "Recruiters and managers lose time typing lengthy notes inside Odoo Chatter, and text notes lack voice tone context.",
-        solution: "Integrated a voice note recorder directly into Odoo 18 Chatter widget using the Web MediaRecorder API.",
-        challenges: "Compressing audio raw buffers inside Odoo web client without slowing down browser responsiveness.",
-        optimizations: "Implemented Web Worker threads to compress audio to MP3/OGG format asynchronously before uploading to Odoo document store.",
-        architecture: "Browser MediaRecorder API grabs WAV streams, sends them to Web Workers for MP3 conversion, and saves via Odoo binary fields linked to ir.attachment.",
-        results: "Boosted team note-taking speed by 4x and improved remote communication quality.",
-        features: ["Click-to-Record in Chatter UI", "In-line Audio Waveform Player", "Asynchronous MP3 Compression", "Odoo Document attachment sync"]
-      }
-    },
-    {
-      title: "Real-time POS Analytics Dashboard",
-      category: "React",
-      subCategories: ["Odoo", "React", "Full Stack"],
-      description: "Built real-time POS analytics dashboard in Odoo 18 with live sales, KPIs, and interactive charts for smarter business insights.",
+      description: "Developed three custom Odoo 18 modules (CRM Pre-Screen, JSON Data Importer UI, and Location Manager Scope) to enhance workflow control and data processing across departments.",
       imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
-      technology: "Odoo 18, Python, JavaScript, OWL, Chart.js, XML (QWeb), PostgreSQL",
+      technology: "Odoo 18, Python, XML, JSON, PostgreSQL, Access Controls",
       githubUrl: "https://github.com/mitbhavsaar",
       demoUrl: "",
       caseStudy: {
-        problem: "Store managers had to run manual report exports to monitor daily POS sales, causing delayed inventory reordering.",
-        solution: "A live-refreshing interactive dashboard integrated into Odoo POS utilizing Chart.js.",
-        challenges: "Querying millions of historic transactions without freezing the PostgreSQL database or user session.",
-        optimizations: "Created a materialized view in PostgreSQL that auto-updates every 10 minutes and indexed transaction timestamps.",
-        architecture: "OWL custom dashboard dashboard rendering Chart.js canvas elements backed by JSON-RPC server routes pulling materialized PostgreSQL tables.",
-        results: "Gave managers second-by-second analytics and slashed database server transaction overhead by 60%.",
-        features: ["Live Transaction Counter", "Materialized aggregate PostgreSQL queries", "Dynamic OWL Chart.js wrappers", "Inventory threshold alerts"]
+        problem: "Departments required strict workflow controls, automated external JSON invoice processing, and granular location-based POS/Inventory restrictions.",
+        solution: "Built a suite of three Odoo 18 modules including a CRM filter wizard, UI-driven JSON staging importer, and role-based location access controls.",
+        challenges: "Ensuring location permissions correctly scoped POS sessions and stock pickings without breaking base Odoo security rules.",
+        optimizations: "Implemented optimized domain filters and security record rules with automated JSON parsing to eliminate manual data entry.",
+        architecture: "Modular Odoo 18 architecture extending CRM leads, account invoices, POS sessions, and stock picking security scopes.",
+        results: "Streamlined department lead qualification, automated invoice creation, and secured multi-location inventory operations.",
+        features: ["CRM Filter Wizard & Custom Pipeline Stages", "UI-Driven JSON Importer & Staging Models", "Secure Automated Invoice Generation", "Location-Based POS & Inventory Scope Controls"]
       }
     },
     {
-      title: "SmartShop Voice & Product History",
-      category: "AI",
-      subCategories: ["Odoo", "Python", "AI", "Full Stack"],
-      description: "Developed SmartShop Odoo module with voice search, add-to-cart, view history, and purchased ribbon for enhanced eCommerce experience.",
-      imageUrl: "https://images.unsplash.com/photo-1563013544-824ae1d704d3?auto=format&fit=crop&w=600&q=80",
-      technology: "Odoo 18, Python, JavaScript, OWL, Web Speech API, Controllers, PostgreSQL",
+      title: "Odoo Boxtal Shipping Integration",
+      category: "Odoo",
+      subCategories: ["Odoo", "Python", "Full Stack"],
+      description: "Developed a complete Boxtal shipping integration module supporting label generation, shipment tracking, and offer retrieval within Odoo Sales and Inventory.",
+      imageUrl: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80",
+      technology: "Odoo 18, Python, REST APIs, XML, Stock Picking, Sales Engine",
       githubUrl: "https://github.com/mitbhavsaar",
       demoUrl: "",
       caseStudy: {
-        problem: "Mobile users on eCommerce shops frequently abandon searches due to clumsy typing on small keypads.",
-        solution: "Added an OWL voice widget using the browser's native Web Speech API which feeds speech queries directly into the search controller.",
-        challenges: "Accurately matching voice query spellings to product catalog titles (e.g., spelling differences or accent variations).",
-        optimizations: "Implemented PostgreSQL pg_trgm trigram similarity search inside Odoo search controllers to resolve phonetic match issues.",
-        architecture: "OWL widget captures SpeechRecognition tokens, fires asynchronous search requests to custom backend Odoo controllers serving SQL similarity metrics.",
-        results: "Increased mobile eCommerce conversions by 28% and decreased product search abandonment.",
-        features: ["Microphone Voice-to-Text Search", "Recently Viewed Products session history", "Phonetic Similarity Matching", "Custom eCommerce views"]
+        problem: "Manual logistics and shipping label creation outside of Odoo caused dispatch delays and error-prone tracking numbers.",
+        solution: "Integrated Boxtal shipping API directly into Odoo Sales and Stock Picking workflows with company-level settings and automated offer loading.",
+        challenges: "Handling real-time API communication, rate limits, and dynamic offer mapping between Boxtal services and Odoo carrier methods.",
+        optimizations: "Built background API sync handlers, encrypted credential storage, and automated label wizard generation.",
+        architecture: "Odoo Sales and Stock picking extension with custom Boxtal API wrapper, dynamic mapping models, and tracking event hooks.",
+        results: "Automated 100% of shipping label generation and real-time shipment tracking directly within Odoo.",
+        features: ["Automated Boxtal Label Generation", "Real-Time Shipment Tracking", "Dynamic Offer Retrieval & Mapping", "Company-Level Secured API Credentials"]
+      }
+    },
+    {
+      title: "Everest Composites CRM & Product Configurator",
+      category: "Odoo",
+      subCategories: ["Odoo", "Python", "Full Stack"],
+      description: "Enhanced Odoo CRM with pincode-based auto-addressing, an advanced Product Configurator with dynamic pricing/variants, and a spreadsheet cost calculator.",
+      imageUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80",
+      technology: "Odoo 18, Python, JavaScript, CRM Configurator, Dynamic Pricing, Spreadsheets",
+      githubUrl: "https://github.com/mitbhavsaar",
+      demoUrl: "",
+      caseStudy: {
+        problem: "Complex product variants required dynamic price calculations, file attachments, and multi-contact address mapping during lead qualification.",
+        solution: "Created an advanced CRM Product Configurator with variant selection, live attribute updates, Many2One values, file uploads, and spreadsheet cost sync.",
+        challenges: "Synchronizing dynamic spreadsheet formulas live with CRM line items and managing complex product variant attributes.",
+        optimizations: "Optimized live attribute calculation popups, child-contact address syncing, and automated CRM field updates.",
+        architecture: "CRM lead extension combined with custom product configurator popups, dynamic pricing engine, and spreadsheet model sync.",
+        results: "Significantly reduced quotation generation time and enabled accurate cost estimation for custom manufacturing orders.",
+        features: ["Pincode-Based Auto-Addressing", "Dynamic Product Variant Configurator", "Spreadsheet Cost Calculator Engine", "Live Attribute & File Attachment Sync"]
+      }
+    },
+    {
+      title: "cemseal Odoo 19 Migration",
+      category: "Odoo",
+      subCategories: ["Odoo", "Python"],
+      description: "Migrated OCA stock_picking_invoice_link and Dispatch Detail modules from Odoo 14 to Odoo 19 with updated ORM logic, XML views, and dependencies.",
+      imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
+      technology: "Odoo 19, Odoo 14, Python, XML, Stock ORM, Account ORM, QWeb Reports",
+      githubUrl: "https://github.com/mitbhavsaar",
+      demoUrl: "",
+      caseStudy: {
+        problem: "Legacy Odoo 14 custom modules (stock_picking_invoice_link & Dispatch Detail) broke on Odoo 19 due to deprecated ORM methods and view schema changes.",
+        solution: "Refactored and rebuilt both modules for Odoo 19 compatibility, updating compute/store fields, view hierarchies, transport detail forms, and payment wizards.",
+        challenges: "Resolving inherited view conflicts, deprecated v14 API calls, and substantial workflow differences in Odoo 19 stock and accounting.",
+        optimizations: "Rewrote model compute methods with clean @api.depends decorators and modern XML tree/form layouts.",
+        architecture: "Updated Odoo 19 module architecture mapping stock pickings to account move lines with custom dispatch detail wizard models.",
+        results: "Achieved full system stability and seamless migration to Odoo 19 without data loss or feature breakage.",
+        features: ["Odoo 14 to v19 Complete Migration", "Stock Picking to Invoice Linking", "Refactored Dispatch Detail & Shipping Info", "Updated Security Rules & QWeb Header/Footers"]
+      }
+    },
+    {
+      title: "Enbatholdings – Meal Plan System",
+      category: "Odoo",
+      subCategories: ["Odoo", "Python", "OWL", "Full Stack"],
+      description: "Developed complete Meal Plan solution featuring subscription overview dashboards, automated route-wise driver delivery sheets, and kitchen chef operations.",
+      imageUrl: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=600&q=80",
+      technology: "Odoo 18, OWL Framework, Python, Automated Dispatch, Manufacturing Sync",
+      githubUrl: "https://github.com/mitbhavsaar",
+      demoUrl: "",
+      caseStudy: {
+        problem: "Meal subscription operations faced difficulty tracking subscriber trends, generating daily driver delivery routes, and coordinating kitchen production.",
+        solution: "Built a 3-tier solution comprising a Meal Plan Dashboard, automated Driver Delivery Sheet generator, and Chef Kitchen Production portal.",
+        challenges: "Generating dynamic daily delivery routes based on varying subscription schedules and handling bulk kitchen MO confirmations.",
+        optimizations: "Designed OWL dashboard widgets with pre-calculated subscription metrics and bulk 'Produce All' batch execution triggers.",
+        architecture: "OWL analytics frontend powered by custom subscription, dispatch, and manufacturing order backend models.",
+        results: "Streamlined daily kitchen operations, reduced route planning overhead, and provided real-time subscription visibility.",
+        features: ["Centralized Meal Plan Dashboard", "Automated Route Delivery Sheets", "Chef Kitchen Portal with Batch Production", "Real-Time Driver Assignment & Status Tracking"]
+      }
+    },
+    {
+      title: "Enbatholdings – Recipe Management",
+      category: "Odoo",
+      subCategories: ["Odoo", "Python", "OWL", "Full Stack"],
+      description: "Centralized digital recipe library with interactive OWL analytics dashboard, Recipe Lab multi-stage approval workflow, and seamless Odoo MRP/BOM sync.",
+      imageUrl: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80",
+      technology: "Odoo 18, OWL Analytics, Python, Odoo MRP/BOM, Culinary Workflows",
+      githubUrl: "https://github.com/mitbhavsaar",
+      demoUrl: "",
+      caseStudy: {
+        problem: "Culinary brands lacked standardized recipe management, revision controls, accurate batch cost calculations, and chef training procedures.",
+        solution: "Architected a master Digital Recipe Library with OWL analytics, Recipe Lab testing pipeline, and automated Odoo BOM sync.",
+        challenges: "Calculating real-time production costs and batch scaling when syncing complex multi-ingredient recipes to Odoo BOMs.",
+        optimizations: "Automated BOM line creation and unit cost computation upon recipe approval stage transitions.",
+        architecture: "Recipe master data models integrated with OWL analytics dashboard and Odoo Manufacturing (mrp.bom) engine.",
+        results: "Standardized culinary operations across multi-brand kitchens and ensured accurate cost tracking for every dish.",
+        features: ["Digital Master Recipe Library", "Interactive OWL Analytics Dashboard", "Recipe Lab & Multi-Stage Approval Workflow", "Direct Odoo MRP & BOM Cost Sync"]
       }
     }
   ];
@@ -159,41 +198,44 @@ function Projects() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3 }}
-                whileHover={{ scale: 1.02 }}
                 key={project.title}
-                className="glass-card rounded-3xl overflow-hidden flex flex-col group border hover:border-yellow-500/30 cursor-pointer shadow-lg hover:shadow-2xl"
+                className="cursor-pointer"
                 onClick={() => setSelectedProject(project)}
               >
-                <div className="h-56 overflow-hidden relative">
-                  <img
-                    src={project.imageUrl}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                  />
-                  <div className="absolute top-4 right-4 bg-gray-900/80 backdrop-blur-sm text-yellow-500 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                    {project.category}
-                  </div>
-                </div>
-
-                <div className="p-6 flex flex-col justify-between flex-1">
-                  <div>
-                    <h3 className="text-xl font-bold text-gray-950 dark:text-white group-hover:text-yellow-500 dark:group-hover:text-yellow-400 transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                      {project.description}
-                    </p>
+                <TiltCard
+                  className="glass-card rounded-3xl overflow-hidden flex flex-col h-full group border hover:border-yellow-500/30 shadow-lg hover:shadow-2xl"
+                >
+                  <div className="h-56 overflow-hidden relative">
+                    <img
+                      src={project.imageUrl}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    />
+                    <div className="absolute top-4 right-4 bg-gray-900/80 backdrop-blur-sm text-yellow-500 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                      {project.category}
+                    </div>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-gray-150/10 flex items-center justify-between">
-                    <span className="text-xs text-gray-500 dark:text-gray-505 font-bold truncate max-w-[70%]">
-                      {project.technology}
-                    </span>
-                    <span className="text-xs font-bold text-yellow-600 dark:text-yellow-400 group-hover:underline flex items-center gap-1.5 flex-shrink-0">
-                      View Case Study &rarr;
-                    </span>
+                  <div className="p-6 flex flex-col justify-between flex-1">
+                    <div>
+                      <h3 className="text-xl font-bold text-gray-955 dark:text-white group-hover:text-yellow-500 dark:group-hover:text-yellow-400 transition-colors">
+                        {project.title}
+                      </h3>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
+                        {project.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-gray-150/10 flex items-center justify-between">
+                      <span className="text-xs text-gray-500 dark:text-gray-505 font-bold truncate max-w-[70%]">
+                        {project.technology}
+                      </span>
+                      <span className="text-xs font-bold text-accent-light dark:text-yellow-400 group-hover:underline flex items-center gap-1.5 flex-shrink-0">
+                        View Case Study &rarr;
+                      </span>
+                    </div>
                   </div>
-                </div>
+                </TiltCard>
               </motion.div>
             ))}
           </AnimatePresence>
@@ -262,7 +304,7 @@ function Projects() {
                   {/* Architecture & Challenges */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <h4 className="font-extrabold text-sm text-yellow-600 dark:text-yellow-500 uppercase tracking-widest flex items-center gap-2">
+                      <h4 className="font-extrabold text-sm text-accent-light dark:text-yellow-500 uppercase tracking-widest flex items-center gap-2">
                         <FaSitemap size={14} />
                         Architecture
                       </h4>
