@@ -37,11 +37,20 @@ app.use(express.json({ limit: "10kb" })); // Limit payload size to prevent DOS
 // Configure CORS securely
 const allowedOrigins = process.env.ALLOWED_ORIGINS 
   ? process.env.ALLOWED_ORIGINS.split(",") 
-  : ["http://localhost:5173", "http://localhost:3000"];
+  : [
+      "http://localhost:5173", 
+      "http://localhost:3000",
+      "https://mit-portfolio.onrender.com",
+      process.env.RENDER_EXTERNAL_URL
+    ].filter(Boolean);
 
-app.use(cors({
+const corsOptions = {
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.indexOf(origin) !== -1 || process.env.NODE_ENV !== "production") {
+    // Allow requests with no origin (like mobile apps, curl, or same-origin static requests)
+    if (!origin) return callback(null, true);
+    
+    const isAllowed = allowedOrigins.includes(origin) || origin.endsWith(".onrender.com");
+    if (isAllowed || process.env.NODE_ENV !== "production") {
       callback(null, true);
     } else {
       callback(new Error("Not allowed by CORS"));
@@ -49,7 +58,28 @@ app.use(cors({
   },
   methods: ["GET", "POST"],
   allowedHeaders: ["Content-Type", "Authorization"],
-}));
+};
+
+// Apply CORS specifically to API routes
+app.use("/api", cors(corsOptions));
+
+// Health Check Route & Keep-Alive Self-Ping (to prevent Render free tier from sleeping)
+app.get("/api/health", (req, res) => {
+  res.status(200).json({ status: "ok", uptime: process.uptime() });
+});
+
+const RENDER_EXTERNAL_URL = process.env.RENDER_EXTERNAL_URL || "https://mit-portfolio.onrender.com";
+if (process.env.NODE_ENV === "production" && RENDER_EXTERNAL_URL) {
+  const pingInterval = 10 * 60 * 1000; // 10 minutes
+  setInterval(async () => {
+    try {
+      await fetch(`${RENDER_EXTERNAL_URL}/api/health`);
+      console.log(`[Keep-Alive] Self-pinged ${RENDER_EXTERNAL_URL}/api/health successfully.`);
+    } catch (err) {
+      console.error(`[Keep-Alive] Ping error:`, err.message);
+    }
+  }, pingInterval);
+}
 
 // Rate Limiting
 const apiLimiter = rateLimit({
@@ -135,7 +165,12 @@ app.get("/api/github/stats", async (req, res, next) => {
 // Serving Static Files from React build
 app.use(express.static(path.join(__dirname, "../dist")));
 
-// Catch-all route to serve React's index.html
+// Explicit 404 handler for static assets to avoid serving index.html as CSS/JS
+app.use("/assets", (req, res) => {
+  res.status(404).send("Asset not found");
+});
+
+// Catch-all route to serve React's index.html for SPA routing
 app.get(/.*/, (req, res) => {
   res.sendFile(path.join(__dirname, "../dist", "index.html"));
 });
