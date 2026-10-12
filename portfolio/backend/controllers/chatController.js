@@ -115,7 +115,15 @@ Conversation Guidelines:
             message: error.message,
             stack: error.stack,
         });
-        res.status(500).json({ error: `AI Assistant Error: ${error.message}` });
+
+        let clientMsg = error.message;
+        if (error.message.includes("API_KEY_INVALID") || error.message.includes("API key not valid")) {
+            clientMsg = "The Gemini API Key is invalid or expired. Please generate a new key at Google AI Studio (aistudio.google.com) and update GEMINI_API_KEY in your environment variables.";
+        } else if (error.message.includes("RESOURCE_EXHAUSTED") || error.message.includes("Quota exceeded")) {
+            clientMsg = "AI request limit exceeded. Please try again in a few moments.";
+        }
+
+        res.status(500).json({ error: clientMsg });
     }
 };
 
