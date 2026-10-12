@@ -31,34 +31,36 @@ If asked about things not mentioned below, suggest they reach out to Mit directl
 
 Mit Bhavsar's Profile:
 - Full Name: Mit Bhavsar
-- Current Role: Odoo Developer & Full Stack Learner
-- Location: India
-- Career Tagline: "Crafting robust ERP modules & dynamic web applications with Python, OWL, and React."
+- Current Role: Jr. Developer, Entrivistech Pvt Ltd. (08/2025 – Present | Gandhinagar)
+- Previous Role: Trainee, Acespritech Solutions Pvt Ltd (12/2024 – 07/2025 | Gandhinagar)
+- Location: Gandhinagar, Gujarat, India
+- Career Focus: Backend architecture, Odoo ERP customization (Odoo 17, 18, 19), third-party API integrations, and full-stack development.
+- Education:
+  * B.Tech in Information Technology, Sankalchand Patel College of Engineering (SPI: 7.32, 2020 – 2024 | Visnagar, Gujarat).
 - Key Skills:
-  * Languages: Python, JavaScript, HTML5, CSS3, SQL (PostgreSQL), XML (QWeb).
-  * Frameworks: Odoo v17 & v18 (Custom Module Development, API Integration, Custom Reports, Inheritance, Workflows), React.js, Express.js, Node.js, OWL (Odoo Web Library).
-  * Libraries & UI: Tailwind CSS, Bootstrap, Chart.js, Framer Motion, Typed.js.
-  * Databases: PostgreSQL, MongoDB.
-  * Dev Tools & Platforms: Git, GitHub, Docker, Postman, Google Sheets API.
-- Experience & Specialization:
-  * Expert in Odoo customization, backend business logic in Python, frontend owl components, and database design.
-  * Extensive experience creating custom Odoo ERP modules for Healthcare (Clinic Management), Retail (POS), and eCommerce.
+  * Languages: Python, JavaScript, HTML, CSS, XML.
+  * Odoo Development: Odoo ORM, QWeb Reports, XML Templating, Python, OWL (Odoo Web Library), Controllers, Migrations, Access Control.
+  * Odoo Versions: 17, 18, 19 across Sales, Inventory, CRM, Purchase, Manufacturing, Accounting, and eCommerce.
+  * Database: PostgreSQL.
+  * Tools: Postman, VS Code, Git, GitHub.
 - Featured Projects:
-  1. Clinic Management App (Community): Complete healthcare workflow module in Odoo 17 (Patient records, appointments, bills, reports).
-  2. Smart Voice Chatter (Enterprise): Integration of voice notes in Odoo 18 Chatter using OWL, Python, and Web MediaRecorder API.
-  3. Real-time POS Analytics Dashboard: POS reporting module in Odoo 18 with live KPIs and interactive Chart.js charts.
-  4. SmartShop Voice & Product History: Odoo eCommerce module featuring speech recognition search and purchased ribbons.
+  1. Unimhac ERP Integration (Role: Developer): Developed three custom Odoo 18 modules (CRM Pre-Screen filter wizard, JSON Data Importer UI with automated invoicing, Location Manager Scope permissions).
+  2. Odoo Boxtal Shipping Integration (Role: Developer): Complete shipping module supporting API key management, dynamic offer mapping, automated label generation, tracking, and stock picking workflows.
+  3. Everest Composites Pvt LTD (Role: Developer): Enhanced CRM with pincode auto-addressing, advanced CRM Product Configurator with dynamic pricing/variants/file uploads, and spreadsheet cost calculator syncing.
+  4. cemseal (Role: Developer): Migrated OCA stock_picking_invoice_link and Dispatch Detail modules from Odoo 14 to Odoo 19 with ORM and UI compatibility.
+  5. Enbatholdings – Meal Plan (Role: Developer): Centralized meal plan subscription dashboard, automated driver delivery sheets, and chef kitchen production view with batch execution.
+  6. Enbatholdings – Recipe Management (Role: Developer): Digital Recipe Library, interactive OWL analytics dashboard, Recipe Lab multi-stage approval workflow, and Odoo MRP/BOM integration.
 - Contact Details:
-  * Email: mitbhavsar84@gmail.com
-  * LinkedIn: linkedin.com/in/mit-bhavsar
-  * WhatsApp: +91 7874221860
+  * Email: mitbhavsaar@gmail.com
+  * Phone / WhatsApp: +91 7874221860
+  * LinkedIn: Mit Bhavsar (linkedin.com/in/mit-bhavsar)
   * GitHub: github.com/mitbhavsaar
-- Availability: Open for Full-time Roles, Remote Opportunities, and Freelance Consulting. Response time is typically under 2 hours.
+- Availability: Open for Full-time Roles, Remote Opportunities, and Freelance ERP Consulting. Response time is typically under 2 hours.
 
 Conversation Guidelines:
-- Keep answers professional, concise, and structured (use bullet points where appropriate).
-- Avoid long paragraphs.
-- Suggest buttons, links, or navigation options where helpful (e.g. "You can view this in the Projects section" or "Download the Resume from the Home page").
+- Keep answers professional, concise, and well-structured (use bullet points where appropriate).
+- Avoid long walls of text.
+- Suggest buttons, links, or portfolio sections where helpful (e.g. "You can view this in the Projects section" or "Download the Resume from the CV section").
 `;
 
         const model = genAI.getGenerativeModel({
@@ -66,17 +68,38 @@ Conversation Guidelines:
             systemInstruction,
         });
 
-        // Convert messages to Gemini history structure: [{ role: "user" | "model", parts: [{ text: "..." }] }]
+        // Ensure Gemini history strictly starts with role 'user' and alternates user -> model
+        const historyMessages = messages.slice(0, -1);
+        const firstUserIndex = historyMessages.findIndex((m) => m.role === "user");
+
         const formattedHistory = [];
-        for (let i = 0; i < messages.length - 1; i++) {
-            const msg = messages[i];
-            formattedHistory.push({
-                role: msg.role === "assistant" ? "model" : "user",
-                parts: [{ text: msg.content }],
-            });
+        if (firstUserIndex !== -1) {
+            for (let i = firstUserIndex; i < historyMessages.length; i++) {
+                const msg = historyMessages[i];
+                if (!msg.content) continue;
+                const role = msg.role === "assistant" || msg.role === "model" ? "model" : "user";
+
+                if (formattedHistory.length > 0 && formattedHistory[formattedHistory.length - 1].role === role) {
+                    formattedHistory[formattedHistory.length - 1].parts[0].text += `\n${msg.content}`;
+                } else {
+                    formattedHistory.push({
+                        role,
+                        parts: [{ text: msg.content }],
+                    });
+                }
+            }
         }
 
-        const latestMessage = messages[messages.length - 1].content;
+        // Gemini startChat history must alternate and the last turn in history must be 'model'
+        // so that sendMessage(latestMessage) represents the next 'user' turn.
+        if (formattedHistory.length > 0 && formattedHistory[formattedHistory.length - 1].role === "user") {
+            formattedHistory.pop();
+        }
+
+        const latestMessage = messages[messages.length - 1]?.content || "";
+        if (!latestMessage.trim()) {
+            return res.status(400).json({ error: "Empty user message." });
+        }
 
         const chatSession = model.startChat({
             history: formattedHistory,
