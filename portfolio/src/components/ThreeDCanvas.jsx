@@ -67,8 +67,8 @@ function ParticleSphere() {
     if (!positionAttr || !positionAttr.array) return;
     
     const positionsArray = positionAttr.array;
-    const mx = mouse.current.x * 1.5;
-    const my = mouse.current.y * 1.5;
+    const mx = mouse.current.x * 0.45;
+    const my = mouse.current.y * 0.45;
     
     // Smooth transition towards mouse offset
     pointsRef.current.position.x += (mx - pointsRef.current.position.x) * 0.05;
@@ -90,15 +90,32 @@ function ParticleSphere() {
     positionAttr.needsUpdate = true;
   });
 
+  const circleTexture = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 64;
+    canvas.height = 64;
+    const ctx = canvas.getContext("2d");
+    const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gradient.addColorStop(0, "rgba(255, 255, 255, 1)");
+    gradient.addColorStop(0.5, "rgba(255, 255, 255, 0.8)");
+    gradient.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(32, 32, 32, 0, Math.PI * 2);
+    ctx.fill();
+    return new THREE.CanvasTexture(canvas);
+  }, []);
+
   return (
     <points ref={pointsRef}>
       <bufferGeometry ref={geometryRef} />
       <pointsMaterial
-        size={0.055}
+        size={0.065}
         color="#eab308" // tailwind yellow-500
+        map={circleTexture}
         sizeAttenuation={true}
         transparent={true}
-        opacity={0.65}
+        opacity={0.8}
         depthWrite={false}
         blending={THREE.AdditiveBlending}
       />
@@ -108,7 +125,7 @@ function ParticleSphere() {
 
 export default function ThreeDCanvas() {
   return (
-    <div className="absolute inset-0 w-full h-full pointer-events-none">
+    <div className="absolute inset-0 w-full h-full pointer-events-none rounded-full overflow-hidden [mask-image:radial-gradient(circle,black_68%,transparent_100%)] [-webkit-mask-image:radial-gradient(circle,black_68%,transparent_100%)]">
       <Canvas camera={{ position: [0, 0, 4.2], fov: 60 }} dpr={[1, 2]}>
         <ambientLight intensity={0.5} />
         <ParticleSphere />

@@ -127,32 +127,45 @@ function Home() {
           </div>
         </motion.div>
 
-        {/* Right Section (Profile Image with 3D Canvas Background) */}
+        {/* Right Section (Profile Image with 3D Canvas in Round Form Design) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8 }}
-          className="relative flex items-center justify-center w-72 h-72 sm:w-[450px] sm:h-[450px]"
+          className="relative flex items-center justify-center w-72 h-72 sm:w-[420px] sm:h-[420px] lg:w-[460px] lg:h-[460px]"
         >
-          {/* 3D Particle Sphere Background */}
-          <ErrorBoundary fallback={null}>
-            <Suspense fallback={null}>
-              <ThreeDCanvas />
-            </Suspense>
-          </ErrorBoundary>
+          {/* Outer ambient blur glow */}
+          <div className="absolute -inset-4 bg-gradient-to-tr from-yellow-500/25 via-amber-500/20 to-blue-500/15 rounded-full blur-2xl opacity-45 animate-pulse -z-10 pointer-events-none"></div>
 
-          {/* Outer glowing border ring */}
-          <div className="absolute inset-10 bg-gradient-to-tr from-yellow-500 to-blue-500 rounded-full blur-xl opacity-35 animate-pulse -z-10"></div>
-          
-          <div className="relative w-48 h-48 sm:w-64 sm:h-64 rounded-full overflow-hidden border-4 border-yellow-500/50 shadow-2xl glass-panel flex items-center justify-center p-2 z-10 pointer-events-auto">
-            <img
-              src="/assets/images/mit.png"
-              alt="Mit Bhavsar"
-              onError={(e) => {
-                e.target.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80";
-              }}
-              className="w-full h-full object-cover rounded-full"
-            />
+          {/* Rotating decorative orbital ring (dashed golden circle) */}
+          <div className="absolute -inset-3 sm:-inset-4 rounded-full border border-dashed border-yellow-500/35 animate-spin-slow pointer-events-none"></div>
+
+          {/* Concentric orbit ring with glowing satellite beads */}
+          <div className="absolute -inset-1 sm:-inset-1.5 rounded-full border border-yellow-500/20 pointer-events-none">
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-yellow-400 shadow-[0_0_10px_#eab308]"></div>
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_#f59e0b]"></div>
+          </div>
+
+          {/* Main Round Orb Frame */}
+          <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-yellow-500/35 bg-gradient-to-b from-yellow-500/5 via-black/30 to-black/60 backdrop-blur-[2px] shadow-[0_0_50px_-10px_rgba(234,179,8,0.3)] flex items-center justify-center">
+            {/* 3D Particle Sphere Background */}
+            <ErrorBoundary fallback={null}>
+              <Suspense fallback={null}>
+                <ThreeDCanvas />
+              </Suspense>
+            </ErrorBoundary>
+
+            {/* Inner Profile Image Circle */}
+            <div className="relative w-44 h-44 sm:w-60 sm:h-60 rounded-full overflow-hidden border-4 border-yellow-500/70 shadow-[0_0_35px_rgba(234,179,8,0.45)] glass-panel flex items-center justify-center p-2 z-10 pointer-events-auto group">
+              <img
+                src="/assets/images/mit.png"
+                alt="Mit Bhavsar"
+                onError={(e) => {
+                  e.target.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80";
+                }}
+                className="w-full h-full object-cover rounded-full transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
           </div>
         </motion.div>
       </div>
