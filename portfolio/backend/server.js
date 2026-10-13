@@ -32,7 +32,7 @@ app.use(helmet({
   },
 }));
 
-app.use(express.json({ limit: "10kb" })); // Limit payload size to prevent DOS
+app.use(express.json({ limit: "50kb" })); // Allow multi-turn chat history while preventing DOS
 
 // Configure CORS securely
 const allowedOrigins = process.env.ALLOWED_ORIGINS 

@@ -12,10 +12,13 @@ const chat = async (req, res) => {
         return res.status(400).json({ error: "Invalid messages payload." });
     }
 
-    // Validate that message content is within reasonable limits
-    for (const msg of messages) {
-        if (msg.content && typeof msg.content === "string" && msg.content.length > 1000) {
-            return res.status(400).json({ error: "Message content exceeds limit of 1000 characters." });
+    // Keep the most recent 20 messages to prevent excessive token consumption
+    const recentMessages = messages.slice(-20);
+
+    // Validate only user input length (do not restrict assistant replies stored in conversation history)
+    for (const msg of recentMessages) {
+        if (msg.role === "user" && msg.content && typeof msg.content === "string" && msg.content.length > 2000) {
+            return res.status(400).json({ error: "User message content exceeds limit of 2000 characters." });
         }
     }
 
@@ -63,13 +66,8 @@ Conversation Guidelines:
 - Suggest buttons, links, or portfolio sections where helpful (e.g. "You can view this in the Projects section" or "Download the Resume from the CV section").
 `;
 
-        const model = genAI.getGenerativeModel({
-            model: "gemini-1.5-flash",
-            systemInstruction,
-        });
-
         // Ensure Gemini history strictly starts with role 'user' and alternates user -> model
-        const historyMessages = messages.slice(0, -1);
+        const historyMessages = recentMessages.slice(0, -1);
         const firstUserIndex = historyMessages.findIndex((m) => m.role === "user");
 
         const formattedHistory = [];
@@ -96,20 +94,54 @@ Conversation Guidelines:
             formattedHistory.pop();
         }
 
-        const latestMessage = messages[messages.length - 1]?.content || "";
+        const latestMessage = recentMessages[recentMessages.length - 1]?.content || "";
         if (!latestMessage.trim()) {
             return res.status(400).json({ error: "Empty user message." });
         }
 
-        const chatSession = model.startChat({
-            history: formattedHistory,
-        });
+        // List candidate models to handle deprecation or 404 errors gracefully
+        const candidateModels = Array.from(new Set([
+            process.env.GEMINI_MODEL,
+            "gemini-3.8-flash",
+            "gemini-3.5-flash",
+            "gemini-2.5-flash",
+        ].filter(Boolean)));
 
-        const result = await chatSession.sendMessage(latestMessage);
-        const response = await result.response;
-        const text = response.text();
+        let reply = null;
+        let lastError = null;
 
-        res.json({ reply: text });
+        for (const modelName of candidateModels) {
+            try {
+                const model = genAI.getGenerativeModel({
+                    model: modelName,
+                    systemInstruction,
+                });
+
+                const chatSession = model.startChat({
+                    history: formattedHistory,
+                });
+
+                const result = await chatSession.sendMessage(latestMessage);
+                const response = await result.response;
+                reply = response.text();
+                if (reply) break;
+            } catch (err) {
+                lastError = err;
+                // If the model is not found (404), deprecated, or temporarily unavailable (503 high demand), try next candidate
+                if (err.message && (err.message.includes("404") || err.message.includes("not found") || err.message.includes("503") || err.message.includes("high demand") || err.message.includes("overloaded"))) {
+                    console.warn(`Model "${modelName}" unavailable. Trying next candidate model...`);
+                    continue;
+                }
+                // For client errors (e.g. invalid API key 400), break out and report
+                throw err;
+            }
+        }
+
+        if (!reply) {
+            throw lastError || new Error("Failed to generate response from Gemini AI.");
+        }
+
+        res.json({ reply });
     } catch (error) {
         console.error("Gemini AI Error Detailed:", {
             message: error.message,
@@ -117,10 +149,14 @@ Conversation Guidelines:
         });
 
         let clientMsg = error.message;
-        if (error.message.includes("API_KEY_INVALID") || error.message.includes("API key not valid")) {
-            clientMsg = "The Gemini API Key is invalid or expired. Please generate a new key at Google AI Studio (aistudio.google.com) and update GEMINI_API_KEY in your environment variables.";
+        if (error.message.includes("API_KEY_INVALID") || error.message.includes("API key not valid") || error.message.includes("API_KEY")) {
+            clientMsg = "The Gemini API Key is invalid or expired. Please generate a new key at Google AI Studio (https://aistudio.google.com) and update GEMINI_API_KEY in your backend .env file.";
         } else if (error.message.includes("RESOURCE_EXHAUSTED") || error.message.includes("Quota exceeded")) {
             clientMsg = "AI request limit exceeded. Please try again in a few moments.";
+        } else if (error.message.includes("503") || error.message.includes("high demand") || error.message.includes("overloaded")) {
+            clientMsg = "The AI service is temporarily experiencing high demand. Please retry in a few moments.";
+        } else if (error.message.includes("404") || error.message.includes("not found")) {
+            clientMsg = "The requested Gemini model is deprecated or not supported. Please update GEMINI_MODEL in backend/.env to a supported model (e.g. gemini-3.8-flash).";
         }
 
         res.status(500).json({ error: clientMsg });

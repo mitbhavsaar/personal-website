@@ -57,11 +57,24 @@ const ChatBot = () => {
       });
 
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || "Failed to reach AI");
+        let errorMsg = `Server error (${response.status})`;
+        try {
+          const errorData = await response.json();
+          if (errorData?.error) errorMsg = errorData.error;
+        } catch {
+          const text = await response.text().catch(() => "");
+          if (text) errorMsg = text.length > 200 ? text.slice(0, 200) + "..." : text;
+        }
+        throw new Error(errorMsg);
       }
 
-      const data = await response.json();
+      let data;
+      try {
+        data = await response.json();
+      } catch {
+        throw new Error("Invalid JSON response received from server.");
+      }
+
       setMessages((prev) => [
         ...prev,
         { role: "assistant", content: data.reply || "No response received." }
@@ -72,7 +85,7 @@ const ChatBot = () => {
         ...prev,
         {
           role: "assistant",
-          content: `Connection error: ${error.message}. Please verify the server is running.`
+          content: `Connection error: ${error.message}. Please verify the backend server is running.`
         }
       ]);
     } finally {
@@ -106,7 +119,7 @@ const ChatBot = () => {
             <div className="p-5 bg-gradient-to-r from-yellow-500 to-amber-600 text-black flex justify-between items-center">
               <div>
                 <h3 className="font-extrabold text-base">Mit's Assistant</h3>
-                <p className="text-xs font-semibold text-black/75">Online | Powered by Gemini 1.5</p>
+                <p className="text-xs font-semibold text-black/75">Online | Powered by Gemini AI</p>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -195,7 +208,7 @@ const ChatBot = () => {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask me about Mit's projects..."
                 disabled={isLoading}
-                className="flex-1 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 focus:ring-2 focus:ring-yellow-500/30 rounded-xl px-3.5 py-2 text-sm outline-none"
+                className="flex-1 bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 border border-gray-200 dark:border-gray-800 focus:border-yellow-500 dark:focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/30 rounded-xl px-3.5 py-2 text-sm outline-none transition"
               />
               <button
                 onClick={() => handleSend()}

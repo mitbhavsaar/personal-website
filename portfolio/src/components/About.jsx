@@ -114,7 +114,7 @@ function About() {
                 smooth={true}
                 duration={500}
                 offset={-70}
-                className="inline-flex items-center justify-center border-2 border-yellow-500 hover:bg-yellow-500 hover:text-black font-bold py-2.5 px-6 rounded-xl transition cursor-pointer"
+                className="inline-flex items-center justify-center border-2 border-yellow-500 text-gray-900 dark:text-white hover:bg-yellow-500 hover:text-black dark:hover:text-black font-bold py-2.5 px-6 rounded-xl transition cursor-pointer shadow-sm"
               >
                 Get In Touch
               </ScrollLink>

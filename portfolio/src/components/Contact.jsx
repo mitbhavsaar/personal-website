@@ -162,7 +162,7 @@ function Contact() {
                   onChange={handleChange}
                   placeholder=" "
                   required
-                  className="peer w-full px-4 py-3.5 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-yellow-500/25 focus:border-yellow-500 transition-all placeholder-transparent"
+                  className="peer w-full px-4 py-3.5 bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-yellow-500/25 focus:border-yellow-500 transition-all placeholder-transparent"
                 />
                 <label
                   htmlFor="form-name"
@@ -182,7 +182,7 @@ function Contact() {
                   onChange={handleChange}
                   placeholder=" "
                   required
-                  className="peer w-full px-4 py-3.5 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-yellow-500/25 focus:border-yellow-500 transition-all placeholder-transparent"
+                  className="peer w-full px-4 py-3.5 bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-yellow-500/25 focus:border-yellow-500 transition-all placeholder-transparent"
                 />
                 <label
                   htmlFor="form-email"
@@ -202,7 +202,7 @@ function Contact() {
                   rows="5"
                   placeholder=" "
                   required
-                  className="peer w-full px-4 py-3.5 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-yellow-500/25 focus:border-yellow-500 transition-all placeholder-transparent"
+                  className="peer w-full px-4 py-3.5 bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-yellow-500/25 focus:border-yellow-500 transition-all placeholder-transparent"
                 />
                 <label
                   htmlFor="form-message"

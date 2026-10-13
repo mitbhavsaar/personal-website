@@ -7,6 +7,9 @@
     @apply font-sans bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300;
     font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
   }
+  input, textarea, select {
+    @apply text-gray-900 dark:text-white caret-yellow-500;
+  }
 }
 
 /* Custom Scrollbar */
