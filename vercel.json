@@ -2,10 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "frontend": {
-      "root": "portfolio/"
+      "root": "portfolio/",
+      "framework": "vite"
     },
     "backend": {
-      "root": "portfolio/backend/"
+      "root": "portfolio/backend/",
+      "framework": "express"
     }
   },
   "rewrites": [
