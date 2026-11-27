@@ -49,7 +49,7 @@ const corsOptions = {
     // Allow requests with no origin (like mobile apps, curl, or same-origin static requests)
     if (!origin) return callback(null, true);
     
-    const isAllowed = allowedOrigins.includes(origin) || origin.endsWith(".onrender.com");
+    const isAllowed = allowedOrigins.includes(origin) || origin.endsWith(".onrender.com") || origin.endsWith(".vercel.app");
     if (isAllowed || process.env.NODE_ENV !== "production") {
       callback(null, true);
     } else {
@@ -69,7 +69,7 @@ app.get("/api/health", (req, res) => {
 });
 
 const RENDER_EXTERNAL_URL = process.env.RENDER_EXTERNAL_URL || "https://mit-portfolio.onrender.com";
-if (process.env.NODE_ENV === "production" && RENDER_EXTERNAL_URL) {
+if (process.env.NODE_ENV === "production" && RENDER_EXTERNAL_URL && !process.env.VERCEL) {
   const pingInterval = 10 * 60 * 1000; // 10 minutes
   setInterval(async () => {
     try {
@@ -162,18 +162,20 @@ app.get("/api/github/stats", async (req, res, next) => {
   }
 });
 
-// Serving Static Files from React build
-app.use(express.static(path.join(__dirname, "../dist")));
+// In standalone/local mode, serve built frontend static files
+if (!process.env.VERCEL) {
+  app.use(express.static(path.join(__dirname, "../dist")));
 
-// Explicit 404 handler for static assets to avoid serving index.html as CSS/JS
-app.use("/assets", (req, res) => {
-  res.status(404).send("Asset not found");
-});
+  // Explicit 404 handler for static assets to avoid serving index.html as CSS/JS
+  app.use("/assets", (req, res) => {
+    res.status(404).send("Asset not found");
+  });
 
-// Catch-all route to serve React's index.html for SPA routing
-app.get(/.*/, (req, res) => {
-  res.sendFile(path.join(__dirname, "../dist", "index.html"));
-});
+  // Catch-all route to serve React's index.html for SPA routing
+  app.get(/.*/, (req, res) => {
+    res.sendFile(path.join(__dirname, "../dist", "index.html"));
+  });
+}
 
 // Global Error Handler
 app.use((err, req, res, next) => {
@@ -185,4 +187,8 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+}
+
+module.exports = app;
